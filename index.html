@@ -2325,6 +2325,12 @@ function updateActiveNav(){
   }
   navLinks.forEach(a => a.classList.toggle("active", a.getAttribute("href") === "#" + activeId));
 }
+if (location.hash && location.hash.length > 1) {
+  requestAnimationFrame(() => {
+    const tgt = document.getElementById(location.hash.slice(1));
+    if (tgt) tgt.scrollIntoView({ behavior: "auto" });
+  });
+}
 
 /* ---------------- lightbox: GPU smooth zoom (ala Windows Gallery), inertia pan, pinch & swipe ---------------- */
 const lb = document.getElementById("lb");
